@@ -29,7 +29,7 @@ env:
 jobs:
   scan-pr:
     name: Scan PR for destructive commands
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
 
     # Allow the job to add PR comments and annotations

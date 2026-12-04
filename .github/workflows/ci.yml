@@ -21,7 +21,7 @@ env:
 
 jobs:
   check:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     if: github.event.pull_request.draft != true
     timeout-minutes: 90
     steps:
@@ -193,7 +193,7 @@ jobs:
   # with the MSVC target because rust-toolchain.toml pins nightly / edition 2024.
   check-windows:
     name: check (windows)
-    runs-on: blacksmith-4vcpu-windows-2025
+    runs-on: windows-2025
     if: github.event.pull_request.draft != true
     timeout-minutes: 90
     steps:
@@ -439,7 +439,7 @@ jobs:
           if-no-files-found: ignore
 
   fuzz-smoke:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     if: github.event.pull_request.draft != true
     timeout-minutes: 45
     steps:
@@ -484,7 +484,7 @@ jobs:
           cargo fuzz run heredoc_fuzz --target x86_64-unknown-linux-gnu -- -max_total_time=30
 
   coverage:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     if: github.event.pull_request.draft != true
     timeout-minutes: 45
     steps:
@@ -644,7 +644,7 @@ jobs:
 
   # Memory leak detection tests
   memory-tests:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     if: github.event.pull_request.draft != true
     timeout-minutes: 30
     steps:
@@ -765,7 +765,7 @@ jobs:
   # Performance benchmark enforcement (push to main only)
   # Runs benchmarks and checks against performance budgets defined in src/perf.rs
   benchmarks:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # Only run on push to main, not on PRs (benchmarks are noisy)
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     timeout-minutes: 30
@@ -844,7 +844,7 @@ jobs:
 
   # End-to-end shell script tests
   e2e:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     if: github.event.pull_request.draft != true
     timeout-minutes: 25
     steps:
@@ -923,7 +923,7 @@ jobs:
 
   # Bats install/uninstall/agent-config tests
   bats:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     if: github.event.pull_request.draft != true
     timeout-minutes: 25
     steps:
@@ -986,7 +986,7 @@ jobs:
   # Real Codex CLI smoke tests. This runs only on pushes to main because it
   # requires networked Codex API calls and consumes quota.
   codex-e2e:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     timeout-minutes: 30
     steps:
@@ -1128,7 +1128,7 @@ jobs:
 
   # Scan-mode regression fixtures (ensures scan output stays stable)
   scan-regression:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     if: github.event.pull_request.draft != true
     timeout-minutes: 30
     steps:
@@ -1210,7 +1210,7 @@ jobs:
   # Compare base and candidate on the same runner; historical timings from
   # another CPU class cannot establish a code regression after runner migration.
   perf-regression:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     if: github.event.pull_request.draft != true
     timeout-minutes: 30
     steps:
@@ -1230,9 +1230,9 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target
-          key: blacksmith-4vcpu-ubuntu-2404-cargo-perf-regression-${{ hashFiles('**/Cargo.lock', '**/Cargo.toml') }}
+          key: ubuntu-24.04-cargo-perf-regression-${{ hashFiles('**/Cargo.lock', '**/Cargo.toml') }}
           restore-keys: |
-            blacksmith-4vcpu-ubuntu-2404-cargo-perf-regression-
+            ubuntu-24.04-cargo-perf-regression-
 
       - name: Build release binary
         run: cargo build --release
@@ -1291,7 +1291,7 @@ jobs:
           fi
 
           {
-            echo "runner_class=blacksmith-4vcpu-ubuntu-2404"
+            echo "runner_class=ubuntu-24.04"
             echo "base_sha=$(git -C perf-base rev-parse HEAD)"
             echo "candidate_sha=$(git rev-parse HEAD)"
             lscpu
@@ -1430,7 +1430,7 @@ jobs:
 
   # Deep suite: fuzzing (manual only)
   fuzz:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     # Only run on manual trigger, not on every PR
     if: github.event_name == 'workflow_dispatch'
     timeout-minutes: 120
@@ -1505,7 +1505,7 @@ jobs:
       - scan-regression
       - perf-regression
       - fuzz
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Require every CI job to succeed

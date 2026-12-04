@@ -73,7 +73,7 @@ The rest of this fork's changes are release/CI plumbing and this doc:
   duplicate, differently-named (tar.xz + cosign) release for the same neotask
   tag, and `acfs-checksums-dispatch.yml` phones home to upstream infra on
   release publish. Removing them does not change the compiled binary.
-- **Changed** CI plumbing only in the remaining upstream workflows: Blacksmith
+- **Changed** CI plumbing only in the remaining upstream workflows: GitHub-hosted
   runners, actions pinned to full commit SHAs, a timeout on every job,
   least-privilege `permissions:` (`release.yml` is read-only except its
   `release` job, and build checkouts do not keep the token), and in `ci.yml`

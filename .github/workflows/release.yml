@@ -32,7 +32,7 @@ jobs:
       matrix:
         include:
           # macOS Apple Silicon (native arm64 runner)
-          - os: blacksmith-6vcpu-macos-15
+          - os: macos-15
             target: aarch64-apple-darwin
             asset: dcg_darwin_arm64
           # Intel Mac builds paused on 2026-09-19; retain the native lane for
@@ -41,12 +41,12 @@ jobs:
           #   target: x86_64-apple-darwin
           #   asset: dcg_darwin_amd64
           # Linux x86_64 — musl for glibc-independence (runs on old distros)
-          - os: blacksmith-4vcpu-ubuntu-2404
+          - os: ubuntu-24.04
             target: x86_64-unknown-linux-musl
             asset: dcg_linux_amd64
             apt_install: musl-tools
           # Windows x64 (MSVC)
-          - os: blacksmith-4vcpu-windows-2025
+          - os: windows-2025
             target: x86_64-pc-windows-msvc
             asset: dcg_windows_amd64.exe
     runs-on: ${{ matrix.os }}
@@ -141,7 +141,7 @@ jobs:
 
   release:
     needs: build
-    runs-on: blacksmith-4vcpu-ubuntu-2204
+    runs-on: ubuntu-22.04
     timeout-minutes: 15
     permissions:
       contents: write

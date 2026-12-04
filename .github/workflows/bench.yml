@@ -39,7 +39,7 @@ env:
 
 jobs:
   benchmark:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -57,18 +57,18 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target
-          key: blacksmith-4vcpu-ubuntu-2404-cargo-bench-${{ hashFiles('**/Cargo.lock', '**/Cargo.toml') }}
+          key: ubuntu-24.04-cargo-bench-${{ hashFiles('**/Cargo.lock', '**/Cargo.toml') }}
           restore-keys: |
-            blacksmith-4vcpu-ubuntu-2404-cargo-bench-
+            ubuntu-24.04-cargo-bench-
 
       - name: Cache benchmark baseline
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: target/criterion
-          key: blacksmith-4vcpu-ubuntu-2404-criterion-baseline-${{ github.ref_name }}
+          key: ubuntu-24.04-criterion-baseline-${{ github.ref_name }}
           restore-keys: |
-            blacksmith-4vcpu-ubuntu-2404-criterion-baseline-main
-            blacksmith-4vcpu-ubuntu-2404-criterion-baseline-
+            ubuntu-24.04-criterion-baseline-main
+            ubuntu-24.04-criterion-baseline-
 
       - name: Build benchmarks
         run: cargo build --release --benches
@@ -127,7 +127,7 @@ jobs:
 
   # Optional: Compare PR benchmarks against main
   compare:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     if: github.event_name == 'pull_request'
     needs: benchmark

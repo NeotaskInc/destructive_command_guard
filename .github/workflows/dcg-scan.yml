@@ -34,7 +34,7 @@ env:
 jobs:
   scan:
     name: Scan for destructive commands
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
       contents: read
@@ -186,7 +186,7 @@ jobs:
   #
   # build-dcg:
   #   name: Build dcg from source
-#   runs-on: blacksmith-4vcpu-ubuntu-2404
+#   runs-on: ubuntu-24.04
   #   steps:
   #     - uses: dtolnay/rust-toolchain@nightly
   #     - name: Build dcg
